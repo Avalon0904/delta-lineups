@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#111815"/>
+  <g stroke="#26332c" stroke-width="1">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+  <circle cx="320" cy="200" r="34" fill="none" stroke="#9bd04b" stroke-width="4"/>
+  <circle cx="320" cy="200" r="8" fill="#9bd04b"/>
+  <path d="M320 150V120M310 130L320 118L330 130" stroke="#9bd04b" stroke-width="4" fill="none"/>
+  <text x="320" y="285" text-anchor="middle" font-size="40" font-family="sans-serif" font-weight="700" fill="#e6ece8">站位图</text>
+  <text x="320" y="320" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#7d8a82">占位图 · 请替换为真实截图</text>
+</svg>

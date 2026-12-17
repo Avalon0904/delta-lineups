@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* 暗色战术风：固定深色，不跟随系统 */
+:root {
+  --background: #0b0f0d;
+  --foreground: #e6ece8;
+  --accent: #9bd04b; /* 战术荧光绿 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* 系统字体，不依赖外网下载 */
+  font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
