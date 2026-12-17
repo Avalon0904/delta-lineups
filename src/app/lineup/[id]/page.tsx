@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageZoom from "@/components/ImageZoom";
@@ -7,6 +8,17 @@ import { LINEUPS, getLineup } from "@/data/lineups";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LINEUPS.map((l) => ({ id: l.id }));
+}
+
+// 每个点位独立的页面标题 / 描述（微信、小红书等分享链接时显示）
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const lineup = getLineup(id);
+  if (!lineup) return {};
+  return {
+    title: `${lineup.title} · 三角洲点位速查`,
+    description: `${lineup.map} ${lineup.type}：${lineup.summary}。${lineup.tip}`,
+  };
 }
 
 export default async function LineupPage({ params }: { params: Promise<{ id: string }> }) {
