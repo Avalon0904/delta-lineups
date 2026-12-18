@@ -1,13 +1,20 @@
 import Link from "next/link";
-import type { Lineup } from "@/data/lineups";
+import type { Lineup, LineupType } from "@/data/lineups";
 
-/** 道具类型标签颜色：电箭偏蓝，手雷偏橙 */
-const TYPE_STYLE = {
+/** 道具类型标签颜色 */
+const TYPE_STYLE: Record<LineupType, string> = {
   电箭: "bg-sky-400/15 text-sky-300",
   手雷: "bg-orange-400/15 text-orange-300",
-} as const;
+  电刺: "bg-violet-400/15 text-violet-300",
+  燃烧弹: "bg-rose-400/15 text-rose-300",
+  虎蹲炮: "bg-amber-400/15 text-amber-300",
+};
 
 export default function LineupCard({ lineup }: { lineup: Lineup }) {
+  const showBounces = lineup.type === "电箭" && lineup.bounces !== undefined;
+  const showCookTime = lineup.type === "手雷" && Boolean(lineup.cookTime);
+  const showParams = lineup.charge !== undefined || showBounces || showCookTime;
+
   return (
     <Link
       href={`/lineup/${lineup.id}`}
@@ -17,16 +24,30 @@ export default function LineupCard({ lineup }: { lineup: Lineup }) {
         <span className={`rounded px-2 py-0.5 font-semibold ${TYPE_STYLE[lineup.type]}`}>
           {lineup.type}
         </span>
-        <span className="text-white/50">{lineup.map}</span>
+        <span className="text-white/50">
+          {lineup.map}
+          {lineup.area ? ` · ${lineup.area}` : ""}
+        </span>
       </div>
       <h2 className="mt-2 text-lg font-bold leading-snug">{lineup.title}</h2>
       <p className="mt-1 text-sm text-white/60">{lineup.summary}</p>
-      <div className="mt-3 flex gap-2 text-xs text-accent">
-        <span className="rounded border border-accent/40 px-2 py-0.5">蓄力 {lineup.charge} 格</span>
-        <span className="rounded border border-accent/40 px-2 py-0.5">
-          {lineup.bounces === 0 ? "直射" : `反弹 ${lineup.bounces} 次`}
-        </span>
-      </div>
+      {showParams && (
+        <div className="mt-3 flex flex-wrap gap-2 text-xs text-accent">
+          {lineup.charge !== undefined && (
+            <span className="rounded border border-accent/40 px-2 py-0.5">蓄力 {lineup.charge} 格</span>
+          )}
+          {showBounces && (
+            <span className="rounded border border-accent/40 px-2 py-0.5">
+              {lineup.bounces === 0 ? "不反弹" : "反弹 1 次"}
+            </span>
+          )}
+          {showCookTime && (
+            <span className="rounded border border-orange-400/40 px-2 py-0.5 text-orange-300">
+              {lineup.cookTime}
+            </span>
+          )}
+        </div>
+      )}
     </Link>
   );
 }

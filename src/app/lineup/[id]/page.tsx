@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!lineup) return {};
   return {
     title: `${lineup.title} · 三角洲点位速查`,
-    description: `${lineup.map} ${lineup.type}：${lineup.summary}。${lineup.tip}`,
+    description: `${lineup.map}${lineup.area ? `·${lineup.area}` : ""} ${lineup.type}：${lineup.summary}。${lineup.tip}`,
   };
 }
 
@@ -32,6 +32,10 @@ export default async function LineupPage({ params }: { params: Promise<{ id: str
     { no: "③", name: "落点效果", hint: "最终落在哪", data: lineup.steps.land },
   ];
 
+  const showBounces = lineup.type === "电箭" && lineup.bounces !== undefined;
+  const showCookTime = lineup.type === "手雷" && Boolean(lineup.cookTime);
+  const showParams = lineup.charge !== undefined || showBounces || showCookTime;
+
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-6">
       <Link href="/" className="inline-block py-2 text-sm text-accent">
@@ -39,17 +43,29 @@ export default async function LineupPage({ params }: { params: Promise<{ id: str
       </Link>
 
       <p className="mt-2 text-sm text-white/50">
-        {lineup.map} · {lineup.type}
+        {lineup.map}
+        {lineup.area ? ` · ${lineup.area}` : ""} · {lineup.type}
       </p>
       <h1 className="mt-1 text-2xl font-extrabold leading-snug">{lineup.title}</h1>
       <p className="mt-2 text-white/70">{lineup.summary}</p>
 
-      <div className="mt-4 flex flex-wrap gap-2 text-sm">
-        <span className="rounded border border-accent/40 px-3 py-1 text-accent">蓄力 {lineup.charge} 格</span>
-        <span className="rounded border border-accent/40 px-3 py-1 text-accent">
-          {lineup.bounces === 0 ? "直射" : `反弹 ${lineup.bounces} 次`}
-        </span>
-      </div>
+      {showParams && (
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          {lineup.charge !== undefined && (
+            <span className="rounded border border-accent/40 px-3 py-1 text-accent">蓄力 {lineup.charge} 格</span>
+          )}
+          {showBounces && (
+            <span className="rounded border border-accent/40 px-3 py-1 text-accent">
+              {lineup.bounces === 0 ? "不反弹" : "反弹 1 次"}
+            </span>
+          )}
+          {showCookTime && (
+            <span className="rounded border border-orange-400/40 px-3 py-1 text-orange-300">
+              {lineup.cookTime}
+            </span>
+          )}
+        </div>
+      )}
       <p className="mt-4 rounded-lg bg-accent/10 px-4 py-3 text-accent">要点：{lineup.tip}</p>
 
       <div className="mt-6 space-y-6">
@@ -64,6 +80,10 @@ export default async function LineupPage({ params }: { params: Promise<{ id: str
           </section>
         ))}
       </div>
+
+      {lineup.source && (
+        <p className="mt-8 border-t border-white/10 pt-4 text-xs text-white/40">参考来源：{lineup.source}</p>
+      )}
     </main>
   );
 }
