@@ -4,6 +4,7 @@ import type { Lineup, LineupType } from "@/data/lineups";
 /** 道具类型标签颜色 */
 const TYPE_STYLE: Record<LineupType, string> = {
   电箭: "bg-sky-400/15 text-sky-300",
+  探测箭: "bg-emerald-400/15 text-emerald-300",
   手雷: "bg-orange-400/15 text-orange-300",
   电刺: "bg-violet-400/15 text-violet-300",
   燃烧弹: "bg-rose-400/15 text-rose-300",
@@ -11,7 +12,7 @@ const TYPE_STYLE: Record<LineupType, string> = {
 };
 
 export default function LineupCard({ lineup }: { lineup: Lineup }) {
-  const showBounces = lineup.type === "电箭" && lineup.bounces !== undefined;
+  const showBounces = (lineup.type === "电箭" || lineup.type === "探测箭") && lineup.bounces !== undefined;
   const showCookTime = lineup.type === "手雷" && Boolean(lineup.cookTime);
   const showParams = lineup.charge !== undefined || showBounces || showCookTime;
 

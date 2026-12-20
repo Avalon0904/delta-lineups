@@ -32,7 +32,7 @@ export default async function LineupPage({ params }: { params: Promise<{ id: str
     { no: "③", name: "落点效果", hint: "最终落在哪", data: lineup.steps.land },
   ];
 
-  const showBounces = lineup.type === "电箭" && lineup.bounces !== undefined;
+  const showBounces = (lineup.type === "电箭" || lineup.type === "探测箭") && lineup.bounces !== undefined;
   const showCookTime = lineup.type === "手雷" && Boolean(lineup.cookTime);
   const showParams = lineup.charge !== undefined || showBounces || showCookTime;
 

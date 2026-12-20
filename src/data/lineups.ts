@@ -32,7 +32,7 @@ export const MAP_AREAS: Record<MapName, readonly string[]> = {
 };
 
 /** 道具类型。新增道具时在这里加一项即可，筛选栏会自动出现 */
-export const LINEUP_TYPES = ["电箭", "手雷", "电刺", "燃烧弹", "虎蹲炮"] as const;
+export const LINEUP_TYPES = ["电箭", "探测箭", "手雷", "电刺", "燃烧弹", "虎蹲炮"] as const;
 export type LineupType = (typeof LINEUP_TYPES)[number];
 
 /** 三步图文流中的某一步 */
@@ -54,9 +54,9 @@ export interface Lineup {
   title: string;
   /** 起手 → 落点 的一句话简述 */
   summary: string;
-  /** 蓄力格数（可选，仅电箭等支持蓄力的道具填写） */
+  /** 蓄力格数（可选，仅电箭/探测箭等支持蓄力的道具填写） */
   charge?: number;
-  /** 反弹次数（仅电箭适用：0 = 不反弹，1 = 反弹 1 次；其他道具不填） */
+  /** 反弹次数（电箭/探测箭适用：0 = 不反弹，1 = 反弹 1 次；其他道具不填） */
   bounces?: 0 | 1;
   /** 温雷出手时机（仅手雷适用，直接显示在标签上，例如 "剩 2 秒出手"、"掐 1.3 秒出手"；其他道具不填） */
   cookTime?: string;
@@ -345,6 +345,338 @@ export const LINEUPS: Lineup[] = [
       land: {
         image: "/images/lineups/space2-dorm-courtyard-grenade/land.webp",
         text: "手雷越过楼顶落在宿舍楼中庭绿色垃圾箱与货箱后方引爆。",
+      },
+    },
+  },
+  {
+    id: "space2-ceo-corner-grenade",
+    map: "航天基地",
+    area: "总裁",
+    type: "手雷",
+    title: "总裁走廊：拐角满雷",
+    summary: "售货机后稍靠后起手 → 借白柱反弹瞬爆走廊拐角",
+    cookTime: "温雷至 2 秒丢出",
+    tip: "站在玻璃走廊稍靠后正对橙汁售货机与右侧白柱，瞄准白柱右上边缘让手雷反弹进拐角，温雷至 2 秒出手。参考自 B 站《【航天2.0】总裁外全探测与走廊道具技巧》（BV1WW6eBKEuz）。",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-ceo-corner-grenade/stand.webp",
+        text: "站在玻璃走廊稍靠后位置，正对橙汁自动售货机与门口右侧白色柱子。",
+      },
+      aim: {
+        image: "/images/lineups/space2-ceo-corner-grenade/aim.webp",
+        text: "瞄准白色柱子右上边缘使手雷抛物线反弹进门内拐角，温雷至 2 秒钟丢出。",
+      },
+      land: {
+        image: "/images/lineups/space2-ceo-corner-grenade/land.webp",
+        text: "手雷在走廊进门拐角处瞬爆，覆盖浮力方向推进的拐角架枪位。",
+      },
+    },
+  },
+  {
+    id: "space2-ceo-corridor-shock",
+    map: "航天基地",
+    area: "总裁",
+    type: "电箭",
+    title: "总裁走廊：直架位电箭",
+    summary: "咖啡机旁起手 → 1 格蓄力反弹 1 次压门洞拐角直架位",
+    charge: 1,
+    bounces: 1,
+    tip: "紧贴玻璃走廊 COFFEE 咖啡机旁站立，开启反弹、1 格蓄力瞄准落地窗外 H1 标志左上位置射出。参考自 B 站《【航天2.0】总裁外全探测与走廊道具技巧》（BV1WW6eBKEuz）。",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-ceo-corridor-shock/stand.webp",
+        text: "紧贴玻璃走廊侧边 COFFEE 咖啡机旁站立，面向落地窗与远处 H1 方向。",
+      },
+      aim: {
+        image: "/images/lineups/space2-ceo-corridor-shock/aim.webp",
+        text: "开启反弹（1 次），准星瞄准玻璃窗外 H1 标志左侧上方，蓄力 1 格射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-ceo-corridor-shock/land.webp",
+        text: "电箭精准落在 DIRECTOR OFFICE 门洞拐角直架位持续放电。",
+      },
+    },
+  },
+  {
+    id: "space2-ceo-graybox-recon",
+    map: "航天基地",
+    area: "总裁",
+    type: "探测箭",
+    title: "总裁走廊：灰箱后满蓄力探测箭",
+    summary: "灰箱后 peek 起手 → 满蓄力射绿植扫总裁外走廊",
+    charge: 3,
+    bounces: 0,
+    tip: "在走廊灰色大箱后 peek，关闭反弹、满蓄力瞄准门洞内绿色草丛射出，覆盖绿植走廊与远端浮力门洞。参考自 B 站《【航天2.0】总裁外全探测与走廊道具技巧》（BV1WW6eBKEuz）。",
+    source: "B站 慕夏FPS-露娜教官（BV1WW6eBKEuz）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-ceo-graybox-recon/stand.webp",
+        text: "在走廊左侧灰色大箱子后方架点 peek，露出前方白柱门洞。",
+      },
+      aim: {
+        image: "/images/lineups/space2-ceo-graybox-recon/aim.webp",
+        text: "关闭反弹，满蓄力准星瞄准门洞内红圈标记的绿色草丛射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-ceo-graybox-recon/land.webp",
+        text: "探测箭飞入总裁外走廊发出扫描光束，覆盖绿植走廊与远端 BUOYANCY LAB 门洞。",
+      },
+    },
+  },
+  {
+    id: "space2-ceo-pillar-recon",
+    map: "航天基地",
+    area: "总裁",
+    type: "探测箭",
+    title: "总裁走廊：柱子拐角满蓄力探测箭",
+    summary: "白柱拐角 peek 起手 → 满蓄力扫总裁外大厅与沙发",
+    charge: 3,
+    bounces: 0,
+    tip: "贴白色方柱拐角小身位 peek，关闭反弹、满蓄力瞄准门内 HAAVK 字母 H 上面一点点（红圈位置）射出。参考自 B 站《【航天2.0】总裁外全探测与走廊道具技巧》（BV1WW6eBKEuz）。",
+    source: "B站 慕夏FPS-露娜教官（BV1WW6eBKEuz）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-ceo-pillar-recon/stand.webp",
+        text: "贴白色方柱拐角向右小身位 peek，门内露出 HAAVK 标志。",
+      },
+      aim: {
+        image: "/images/lineups/space2-ceo-pillar-recon/aim.webp",
+        text: "关闭反弹，蓄力拉满，准星瞄准门内 HAAVK 字母 H 上面一点点（红圈标记）射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-ceo-pillar-recon/land.webp",
+        text: "探测箭落入总裁外大厅深处，扫描线覆盖金色电梯与橙色沙发区域。",
+      },
+    },
+  },
+  {
+    id: "space2-central-safe-shock",
+    map: "航天基地",
+    area: "中控",
+    type: "电箭",
+    title: "中控防守：保险房门口点按电箭",
+    summary: "保险房门口起手 → 不蓄力点按直压对面站台",
+    charge: 0,
+    bounces: 0,
+    tip: "在保险房门口附近（对站位无严格要求），关闭反弹、瞄准对面黑色柱子直接点按出手，压制沙地来人。参考自 B 站《【航天2.0】中控楼防守与西大炸宿舍雷》（BV1xCFPzzEbk）。",
+    source: "B站 慕夏FPS-露娜教官（BV1xCFPzzEbk）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-central-safe-shock/stand.webp",
+        text: "站在中控楼保险房门口附近掩体后，面向对面站台黑色柱子方向。",
+      },
+      aim: {
+        image: "/images/lineups/space2-central-safe-shock/aim.webp",
+        text: "关闭反弹，不蓄力，准星对准对面黑色柱子（红圈位置）直接点按射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-central-safe-shock/land.webp",
+        text: "电箭落在对面站台外侧箱体旁持续放电，压制上台直架位。",
+      },
+    },
+  },
+  {
+    id: "space2-central-balcony-shock",
+    map: "航天基地",
+    area: "中控",
+    type: "电箭",
+    title: "中控防守：阳台满蓄力窗口电箭",
+    summary: "阳台垃圾桶旁起手 → 满蓄力关闭反弹钉窗口黑柱",
+    charge: 3,
+    bounces: 0,
+    tip: "站在阳台左侧玻璃墙与不锈钢垃圾桶旁，关闭反弹、蓄力拉满瞄准中控外侧同一根黑色柱子松手。参考自 B 站《【航天2.0】中控楼防守与西大炸宿舍雷》（BV1xCFPzzEbk）。",
+    source: "B站 慕夏FPS-露娜教官（BV1xCFPzzEbk）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-central-balcony-shock/stand.webp",
+        text: "站在阳台左侧玻璃墙与不锈钢垃圾桶旁（白框标记参照物），面向中控外侧。",
+      },
+      aim: {
+        image: "/images/lineups/space2-central-balcony-shock/aim.webp",
+        text: "关闭反弹，蓄力拉满，准星对准对面黑色柱子（红圈位置）射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-central-balcony-shock/land.webp",
+        text: "电箭直击破损玻璃窗旁的黑色柱子，电弧覆盖窗台与站台架枪位。",
+      },
+    },
+  },
+  {
+    id: "space2-black-spiral-shock",
+    map: "航天基地",
+    area: "黑室",
+    type: "电箭",
+    title: "黑室进攻总裁：旋转楼梯口反弹电箭",
+    summary: "旋转楼梯口趴下回头起手 → 1 格反弹电箭封走廊直架",
+    charge: 1,
+    bounces: 1,
+    tip: "从黑室旋转楼梯上来后在楼梯口扶手处趴下回头（不露身），开启反弹、1 格蓄力瞄准蓝色监控屏下方墙面参考点射出。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-black-spiral-shock/stand.webp",
+        text: "黑室旋转楼梯上来后，在楼梯口扶手/地面处趴下回头，面向走廊上方。",
+      },
+      aim: {
+        image: "/images/lineups/space2-black-spiral-shock/aim.webp",
+        text: "开启反弹（1 次），蓄力 1 格，准星对准蓝色监控屏下方墙面参考点（红圈位置）射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-black-spiral-shock/land.webp",
+        text: "电箭反弹进入总裁外走廊，落于 DIRECTOR 墙面附近直架位持续放电。",
+      },
+    },
+  },
+  {
+    id: "space2-black-doorbox-grenade",
+    map: "航天基地",
+    area: "黑室",
+    type: "手雷",
+    title: "黑室进攻总裁：门外箱子反手瞬爆雷",
+    summary: "门外黑白箱旁起手 → 反手抛向第三块玻璃瞬爆",
+    cookTime: "掐 1.5 秒左右出手",
+    tip: "站在黑室门外侧黑白蓝条堆叠箱旁不露身位，抛物线对准前方第三块走廊玻璃，掐 1.5 秒左右出手。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-black-doorbox-grenade/stand.webp",
+        text: "站在黑室门外侧黑白蓝条堆叠箱子旁卡位，保持不露身位。",
+      },
+      aim: {
+        image: "/images/lineups/space2-black-doorbox-grenade/aim.webp",
+        text: "白色手雷抛物线对准前方第三块走廊玻璃方向，掐 1.5 秒左右出手。",
+      },
+      land: {
+        image: "/images/lineups/space2-black-doorbox-grenade/land.webp",
+        text: "手雷在黑室走廊外窗台与通道处瞬爆，覆盖架枪位。",
+      },
+    },
+  },
+  {
+    id: "space2-black-hole-grenade",
+    map: "航天基地",
+    area: "黑室",
+    type: "手雷",
+    title: "黑室进攻总裁：破墙缺口瞬爆雷",
+    summary: "侧墙箱体夹角回头起手 → 穿破墙洞口瞬爆走廊交叉位",
+    cookTime: "掐 1.5–2 秒左右出手",
+    tip: "跳上黑室走廊侧墙箱体夹角处回头，让白色抛物线穿过墙面破损缺口延伸进总裁外走廊，温雷约 1.5–2 秒出手。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-black-hole-grenade/stand.webp",
+        text: "跳上黑室走廊侧墙箱体夹角处回头，面向破损墙体缺口。",
+      },
+      aim: {
+        image: "/images/lineups/space2-black-hole-grenade/aim.webp",
+        text: "调整白色抛物线穿过破墙缺口延伸进对面走廊，温雷约 1.5–2 秒出手。",
+      },
+      land: {
+        image: "/images/lineups/space2-black-hole-grenade/land.webp",
+        text: "手雷在 SPACE CHAMBER 门口与走廊交叉位瞬爆。",
+      },
+    },
+  },
+  {
+    id: "space2-black-pillar-recon",
+    map: "航天基地",
+    area: "黑室",
+    type: "探测箭",
+    title: "黑室进攻总裁：立柱拐角全范围探测箭",
+    summary: "白柱拐角起手 → 1 格蓄力瞄 H 上方扫总裁外大厅",
+    charge: 1,
+    bounces: 0,
+    tip: "站在黑室走廊白色立柱拐角后方，关闭反弹、1 格蓄力瞄准门外 HAA 招牌字母 H 上面一点射出，覆盖总裁外全范围。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-black-pillar-recon/stand.webp",
+        text: "站在黑室走廊白色立柱拐角后方，面向门框内的 HAA 招牌。",
+      },
+      aim: {
+        image: "/images/lineups/space2-black-pillar-recon/aim.webp",
+        text: "关闭反弹，蓄力 1 格，准星瞄准门外 HAA 招牌字母 H 上面一点（红圈位置）射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-black-pillar-recon/land.webp",
+        text: "探测箭落于 H4 总裁外大厅墙体并释放红色扫描激光。",
+      },
+    },
+  },
+  {
+    id: "space2-buoyancy-screen-shock",
+    map: "航天基地",
+    area: "浮力",
+    type: "电箭",
+    title: "浮力进攻总裁：二楼大屏反弹电箭",
+    summary: "浮力二楼护栏内起手 → 蓄力条左侧缺口对准红十字反弹",
+    charge: 1,
+    bounces: 1,
+    tip: "在浮力二楼玻璃护栏内侧正对蓝色广告大屏，开启反弹、1 格蓄力让蓄力条左侧缺口对准十字交叉参考点射出。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-buoyancy-screen-shock/stand.webp",
+        text: "站在浮力二楼玻璃护栏内侧过道，正对墙面蓝色广告屏幕。",
+      },
+      aim: {
+        image: "/images/lineups/space2-buoyancy-screen-shock/aim.webp",
+        text: "开启反弹（1 次），蓄力 1 格，将蓄力条左侧缺口对准原片红十字交叉点射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-buoyancy-screen-shock/land.webp",
+        text: "电箭反弹至总裁外 HAAVK 玻璃对面墙面，封锁直架位。",
+      },
+    },
+  },
+  {
+    id: "space2-buoyancy-hole-grenade",
+    map: "航天基地",
+    area: "浮力",
+    type: "手雷",
+    title: "浮力进攻总裁：破墙缺口直架瞬爆雷",
+    summary: "浮力通道内起手 → 穿墙体破损缺口瞬爆对面直架位",
+    cookTime: "温雷至约 1.5–2 秒出手",
+    tip: "在浮力一侧通道正对墙体顶部破损缺口，让白色抛物线穿过缺口延伸至对面走廊直架点，温雷约 1.5–2 秒出手。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-buoyancy-hole-grenade/stand.webp",
+        text: "站在浮力一侧通道内，正对墙体顶部破损缺口位置。",
+      },
+      aim: {
+        image: "/images/lineups/space2-buoyancy-hole-grenade/aim.webp",
+        text: "白色抛物线穿过墙体缺口延伸至对面走廊，温雷约 1.5–2 秒出手。",
+      },
+      land: {
+        image: "/images/lineups/space2-buoyancy-hole-grenade/land.webp",
+        text: "手雷落于总裁外走廊黑箱与窗台直架位处瞬爆。",
+      },
+    },
+  },
+  {
+    id: "space2-buoyancy-rail-recon",
+    map: "航天基地",
+    area: "浮力",
+    type: "探测箭",
+    title: "浮力进攻总裁：扶手位全范围探测箭",
+    summary: "抵住黑色金属扶手起手 → 1 格蓄力瞄草丛扫总裁外",
+    charge: 1,
+    bounces: 0,
+    tip: "稍微抵住浮力走廊左侧黑色金属扶手，关闭反弹、1 格蓄力瞄准前方盆栽草丛大概位置射出，覆盖总裁外全部点位。参考自 B 站《【航天2.0】总裁走廊进攻道具焚决》（BV1QnFnzbEYr）。",
+    source: "B站 慕夏FPS-露娜教官（BV1QnFnzbEYr）",
+    steps: {
+      stand: {
+        image: "/images/lineups/space2-buoyancy-rail-recon/stand.webp",
+        text: "稍微抵住浮力走廊左侧黑色金属扶手，面向走廊尽头玻璃与绿植。",
+      },
+      aim: {
+        image: "/images/lineups/space2-buoyancy-rail-recon/aim.webp",
+        text: "关闭反弹，蓄力 1 格，准星对准前方盆栽草丛上部位置（红圈位置）射出。",
+      },
+      land: {
+        image: "/images/lineups/space2-buoyancy-rail-recon/land.webp",
+        text: "探测箭飞入总裁外 H4 大厅释放红色激光，扫描走廊、沙发与电梯前点。",
       },
     },
   },
